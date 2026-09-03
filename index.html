@@ -31,7 +31,7 @@
         <li><a href="#sobre" class="nav-link">Sobre</a></li>
         <li><a href="#unicos" class="nav-link">Diferenciais</a></li>
         <li><a href="#procedimentos" class="nav-link">Procedimentos</a></li>
-        <li><a href="#videos" class="nav-link">Vídeos</a></li>
+        <li><a href="#videos" class="nav-link">Depoimentos</a></li>
         <li><a href="#resultados" class="nav-link">Resultados</a></li>
        
         <li><a href="#contato" class="nav-link">Contato</a></li>
@@ -253,7 +253,7 @@
           <p class="reveal">Aqui, o compromisso com a excelência não é uma promessa — é o nosso ponto de partida.</p>
 
           <div class="institute-stats reveal">
-            <div class="stat"><strong>+10</strong><span>Anos de atuação</span></div>
+            <div class="stat"><strong>+25</strong><span>Anos de atuação</span></div>
             <div class="stat"><strong>+3k</strong><span>Pacientes atendidas</span></div>
             <div class="stat"><strong>100%</strong><span>Foco em resultado natural</span></div>
           </div>
@@ -376,7 +376,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Vídeos dos Procedimentos</span>
-        <h2>Conheça cada tratamento por dentro.</h2>
+        <h2>Depoimentos</h2>
         <p>Toque em um card para assistir ao vídeo em tela cheia.</p>
       </div>
       <div class="carousel videos-carousel reveal" id="videosCarousel" aria-roledescription="carrossel" aria-label="Vídeos dos procedimentos">
@@ -461,22 +461,8 @@
           Seguir no Instagram
         </a>
       </div>
-      <div class="ig-feed" id="igFeed">
-        <!--
-          Widget oficial (Elfsight Instagram Feed).
-          1) Crie o widget em https://elfsight.com/instagram-feed-widget/ conectando @institutofabiaornare.
-          2) Configure no painel do Elfsight: grid 4×3 no desktop / 3 colunas no tablet / 2 no mobile,
-             proporção 1:1, sem legendas, hover com zoom leve, atualização automática, limite de 12 posts.
-          3) Substitua "SEU-WIDGET-ID" abaixo pelo ID gerado (ex.: elfsight-app-xxxxxxxx-xxxx-...).
-        -->
-        <div class="elfsight-app-SEU-WIDGET-ID" data-elfsight-app-lazy id="igWidget"></div>
-
-        <!-- Fallback nativo: usado automaticamente se o widget não carregar (offline, bloqueador de anúncios, ID não configurado, etc.) -->
-        <div class="ig-grid" id="igGrid" aria-busy="true" hidden></div>
-        <p class="ig-fallback-msg" id="igFallbackMsg" hidden>
-          Não foi possível carregar o feed do Instagram agora. <a href="https://www.instagram.com/institutofabiaornare" target="_blank" rel="noopener">Veja as publicações diretamente no Instagram</a>.
-        </p>
-      </div>
+      <div class="ig-embed" id="igEmbed" hidden></div>
+      <div class="ig-grid" id="igGrid" aria-busy="true"></div>
       <div class="ig-cta reveal">
         <a href="https://www.instagram.com/institutofabiaornare" target="_blank" rel="noopener" class="btn btn-ghost-gold btn-lg">Ver todas as publicações</a>
       </div>
@@ -568,6 +554,7 @@ São Paulo - SP, 03730-040</li>
       <h4>Redes</h4>
       <ul>
         <li><a href="https://www.instagram.com/institutofabiaornare" target="_blank" rel="noopener">@institutofabiaornare</a></li>
+        <li><a href="https://www.facebook.com/wt.negocios" target="_blank" rel="noopener">wt.negocios</a></li>
       </ul>
     </div>
   </div>
@@ -589,8 +576,6 @@ São Paulo - SP, 03730-040</li>
   <div class="lightbox-content" id="lightboxContent"></div>
 </div>
 
-<!-- Elfsight Platform: carrega o widget do Instagram sob demanda (lazy) -->
-<script src="https://static.elfsight.com/platform/platform.js" async></script>
 <script src="js/script.js"></script>
 </body>
 </html>
