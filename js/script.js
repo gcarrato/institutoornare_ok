@@ -14,7 +14,7 @@
      ======================================================= */
   var CONFIG = {
     instagramUser: 'drafabiaornare',
-    instagramUrl: 'https://www.instagram.com/drafabiaornare'
+    instagramUrl: 'https://www.instagram.com/institutofabiaornare'
   };
 
   /* Vídeos dos procedimentos (placeholders funcionais).
