@@ -248,6 +248,29 @@
   }
 
   /* =======================================================
+     POSTAGEM DO INSTAGRAM EM JANELA POP-UP (Antes & Depois)
+     ======================================================= */
+  $$('.ba-link').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.stopPropagation(); // não abrir a foto ampliada junto
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+      var w = Math.min(520, screen.availWidth);
+      var h = Math.min(760, screen.availHeight);
+      var left = Math.round(window.screenX + (window.outerWidth - w) / 2);
+      var top = Math.round(window.screenY + (window.outerHeight - h) / 2);
+      var popup = window.open(link.href, 'postInstagram',
+        'popup=yes,width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
+
+      // Se o navegador bloquear a janela, o link abre normalmente em outra aba
+      if (!popup) return;
+      e.preventDefault();
+      popup.opener = null;
+      popup.focus();
+    });
+  });
+
+  /* =======================================================
      VÍDEOS DOS PROCEDIMENTOS — CARROSSEL
      ======================================================= */
   (function initVideosCarousel() {
