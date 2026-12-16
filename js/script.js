@@ -21,15 +21,15 @@
      title = nome que aparece abaixo do vídeo | desc = procedimento realizado.
      Edite os textos de cada linha para distinguir um vídeo do outro. */
   var VIDEOS = [
-    { title: 'Depoimento 01', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_0.mp4' },
-    { title: 'Depoimento 02', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_01.mp4' },
-    { title: 'Depoimento 03', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_02.mp4' },
-    { title: 'Depoimento 04', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_03.mp4' },
-    { title: 'Depoimento 05', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_04.mp4' },
-    { title: 'Depoimento 06', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_05.mp4' },
-    { title: 'Depoimento 07', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_06.mp4' },
-    { title: 'Depoimento 08', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_07.mp4' },
-    { title: 'Depoimento 09', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_08.mp4' },
+    { title: 'Depoimento 1', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_0.mp4' },
+    { title: 'Depoimento 2', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_01.mp4' },
+    { title: 'Depoimento 3', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_02.mp4' },
+    { title: 'Depoimento 4', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_03.mp4' },
+    { title: 'Depoimento 5', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_04.mp4' },
+    { title: 'Depoimento 6', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_05.mp4' },
+    { title: 'Depoimento 7', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_06.mp4' },
+    { title: 'Depoimento 8', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_07.mp4' },
+    { title: 'Depoimento 8', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_08.mp4' },
   ];
 
   /* =======================================================
