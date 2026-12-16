@@ -17,19 +17,19 @@
     instagramUrl: 'https://www.instagram.com/institutofabiaornare'
   };
 
-  /* Vídeos dos procedimentos (placeholders funcionais).
-     Substitua "video" pelo arquivo real em /videos mantendo a estrutura. */
+  /* Vídeos dos depoimentos.
+     title = nome que aparece abaixo do vídeo | desc = procedimento realizado.
+     Edite os textos de cada linha para distinguir um vídeo do outro. */
   var VIDEOS = [
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_0.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_01.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_02.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_03.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_04.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_05.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_06.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_07.mp4' },
-    { title: '', desc: '', poster: 'img/icone_videos.jpg', video: 'videos/video_08.mp4' },
-
+    { title: 'Depoimento 01', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_0.mp4' },
+    { title: 'Depoimento 02', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_01.mp4' },
+    { title: 'Depoimento 03', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_02.mp4' },
+    { title: 'Depoimento 04', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_03.mp4' },
+    { title: 'Depoimento 05', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_04.mp4' },
+    { title: 'Depoimento 06', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_05.mp4' },
+    { title: 'Depoimento 07', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_06.mp4' },
+    { title: 'Depoimento 08', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_07.mp4' },
+    { title: 'Depoimento 09', desc: 'Nome do procedimento', poster: 'img/icone_videos.jpg', video: 'videos/video_08.mp4' },
   ];
 
   /* =======================================================
@@ -248,27 +248,87 @@
   }
 
   /* =======================================================
-     POSTAGEM DO INSTAGRAM EM JANELA POP-UP (Antes & Depois)
+     POSTAGEM DO INSTAGRAM EM MODAL (Antes & Depois)
+     Usa a incorporação oficial do Instagram (/embed), sem sair do site.
      ======================================================= */
-  $$('.ba-link').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.stopPropagation(); // não abrir a foto ampliada junto
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  (function initPostModal() {
+    var links = $$('.ba-link');
+    if (!links.length) return;
 
-      var w = Math.min(520, screen.availWidth);
-      var h = Math.min(760, screen.availHeight);
-      var left = Math.round(window.screenX + (window.outerWidth - w) / 2);
-      var top = Math.round(window.screenY + (window.outerHeight - h) / 2);
-      var popup = window.open(link.href, 'postInstagram',
-        'popup=yes,width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
+    var modal = document.createElement('div');
+    modal.className = 'ig-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'igModalTitle');
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="ig-modal-panel">' +
+        '<div class="ig-modal-header">' +
+          '<span class="ig-modal-title" id="igModalTitle"></span>' +
+          '<button type="button" class="ig-modal-close">Fechar <span aria-hidden="true">×</span></button>' +
+        '</div>' +
+        '<div class="ig-modal-body"></div>' +
+        '<a class="ig-modal-external" target="_blank" rel="noopener">Abrir no Instagram</a>' +
+      '</div>';
+    document.body.appendChild(modal);
 
-      // Se o navegador bloquear a janela, o link abre normalmente em outra aba
-      if (!popup) return;
-      e.preventDefault();
-      popup.opener = null;
-      popup.focus();
+    var title = $('.ig-modal-title', modal);
+    var body = $('.ig-modal-body', modal);
+    var closeBtn = $('.ig-modal-close', modal);
+    var external = $('.ig-modal-external', modal);
+    var opener = null;
+
+    function show(link) {
+      var figure = link.closest('figure');
+      var caption = figure && figure.querySelector('figcaption');
+      var frame = document.createElement('iframe');
+      frame.src = link.href.split('?')[0].replace(/\/?$/, '/') + 'embed/captioned/';
+      frame.title = 'Publicação do Instagram';
+      frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+
+      title.textContent = caption ? caption.textContent.replace(/\s+/g, ' ').trim() : 'Antes & Depois';
+      external.href = link.href;
+      body.innerHTML = '';
+      body.appendChild(frame);
+
+      opener = link;
+      modal.hidden = false;
+      document.body.classList.add('no-scroll');
+      closeBtn.focus();
+      // permite fechar com o botão "voltar" do celular/navegador
+      history.pushState({ igModal: true }, '');
+    }
+
+    function hide() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      body.innerHTML = '';
+      document.body.classList.remove('no-scroll');
+      if (opener) opener.focus({ preventScroll: true });
+    }
+
+    function close() {
+      var pushed = history.state && history.state.igModal;
+      hide();
+      if (pushed) history.back();
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.stopPropagation(); // não abrir a foto ampliada junto
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        show(link);
+      });
     });
-  });
+
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+    window.addEventListener('popstate', hide);
+  })();
 
   /* =======================================================
      VÍDEOS DOS PROCEDIMENTOS — CARROSSEL
@@ -287,21 +347,24 @@
       var card = document.createElement('button');
       card.type = 'button';
       card.className = 'video-card reveal';
-      card.setAttribute('aria-label', 'Assistir vídeo: ' + item.title);
+      card.setAttribute('aria-label', 'Assistir vídeo: ' + item.title + ' — ' + item.desc);
       card.innerHTML =
         '<img src="' + item.poster + '" alt="" loading="lazy" />' +
         '<span class="play-icon" aria-hidden="true">' +
           '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>' +
-        '</span>' +
-        '<span class="video-info">' +
-          '<span class="video-title">' + item.title + '</span>' +
-          '<span class="video-desc">' + item.desc + '</span>' +
         '</span>';
       card.addEventListener('click', function () {
         openVideo(item.video, item.poster, item.title);
       });
 
+      var caption = document.createElement('div');
+      caption.className = 'video-caption reveal';
+      caption.innerHTML =
+        '<span class="video-title">' + item.title + '</span>' +
+        '<span class="video-desc">' + item.desc + '</span>';
+
       slide.appendChild(card);
+      slide.appendChild(caption);
       frag.appendChild(slide);
     });
     track.appendChild(frag);
